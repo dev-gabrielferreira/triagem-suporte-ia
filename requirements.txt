@@ -1,0 +1,21 @@
+# Núcleo
+pydantic>=2.6
+pyyaml>=6.0
+
+# API REST
+fastapi>=0.110
+uvicorn[standard]>=0.29
+
+# Embeddings locais (CPU) — opcional em dev/CI; o backend é injetável.
+# Descomente para usar a busca semântica real:
+# sentence-transformers>=2.7
+
+# Interface web (Fase 2)
+streamlit>=1.33
+
+# Config / segredos
+python-dotenv>=1.0
+
+# Testes
+pytest>=8.0
+httpx>=0.27

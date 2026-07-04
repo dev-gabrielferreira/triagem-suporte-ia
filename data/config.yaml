@@ -1,0 +1,39 @@
+# Listas fechadas e parâmetros de negócio (SPEC §6 / §4).
+# Editável fora do código.
+
+# Temas possíveis (RF02) — lista fechada.
+temas:
+  - "Acesso e login"
+  - "Faturamento"
+  - "Bug / Erro no produto"
+  - "Dúvida de uso"
+  - "Contratação / Upgrade"
+  - "Outros"
+
+# Áreas responsáveis (RF04) — lista fechada.
+areas:
+  - "Suporte N1"
+  - "Engenharia"
+  - "Financeiro"
+  - "Sucesso do Cliente"
+  - "Comercial"
+
+# Limiar de confiança: abaixo disso exige revisão humana (RF11 / CA03)
+# e bloqueia a resposta automática (RF07).
+limiar_confianca: 0.75
+
+# Rede de segurança por regras (RF14 / CA02): se o texto do ticket contém
+# qualquer termo crítico, a prioridade é elevada para no mínimo "Alta".
+termos_criticos:
+  - "parou de funcionar"
+  - "fora do ar"
+  - "sistema caiu"
+  - "travou"
+  - "não consigo trabalhar"
+  - "perdi dados"
+  - "perda de dados"
+  - "vazamento"
+  - "urgente"
+  - "produção parada"
+  - "todos os usuários"
+  - "ninguém consegue"

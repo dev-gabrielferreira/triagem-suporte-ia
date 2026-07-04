@@ -1,0 +1,11 @@
+id,texto,tema,area,prioridade,deflexao
+av-001,"Esqueci minha senha e não consigo acessar. Como redefinir?",Acesso e login,Suporte N1,Baixa,sim
+av-002,"A fatura deste mês veio com um valor diferente do contratado, podem verificar?",Faturamento,Financeiro,Alta,nao
+av-003,"O sistema caiu e parou de funcionar para todos os usuários, produção parada!",Bug / Erro no produto,Engenharia,Crítica,nao
+av-004,"Gostaria de contratar mais um módulo de relatórios para a minha conta.",Contratação / Upgrade,Comercial,Média,nao
+av-005,"Como faço para exportar o relatório de vendas em Excel?",Dúvida de uso,Suporte N1,Baixa,sim
+av-006,"Quero adicionar três pessoas da minha equipe na conta, qual o procedimento?",Dúvida de uso,Suporte N1,Baixa,sim
+av-007,"O botão de exportar relatório some no navegador do celular, parece um bug.",Bug / Erro no produto,Engenharia,Alta,nao
+av-008,"Como ativo a verificação em duas etapas (2FA) na minha conta?",Acesso e login,Suporte N1,Baixa,sim
+av-009,"Recebi um erro 500 ao salvar as configurações, já tentei várias vezes.",Bug / Erro no produto,Engenharia,Alta,nao
+av-010,"Vocês têm integração com ERP? Estou avaliando assinar o plano maior.",Contratação / Upgrade,Comercial,Média,nao

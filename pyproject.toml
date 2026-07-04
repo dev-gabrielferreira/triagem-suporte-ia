@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suporte-triagem"
+version = "0.4.0"
+description = "Agente de triagem e atendimento automático de tickets de suporte"
+requires-python = ">=3.11"
+authors = [{ name = "Gabriel Ferreira" }]
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=2.7"]
+web = ["streamlit>=1.33"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+suporte = "suporte.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+suporte = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

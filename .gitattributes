@@ -1,0 +1,7 @@
+# Normaliza fim de linha: LF no repositório.
+* text=auto
+
+# Scripts e artefatos que rodam em Linux devem ficar sempre em LF.
+*.sh text eol=lf
+Dockerfile text eol=lf
+Caddyfile text eol=lf

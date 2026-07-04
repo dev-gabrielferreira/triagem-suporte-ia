@@ -1,0 +1,11 @@
+id,texto,canal,remetente,assunto,recebido_em
+tk-001,"Esqueci minha senha e não consigo acessar o sistema. Como faço para redefinir?",email,ana@cliente.com,Acesso,2026-06-20T09:12:00
+tk-002,"A fatura deste mês veio com um valor diferente do contratado. Podem verificar?",formulario,carlos@empresa.com,Cobrança,2026-06-20T10:01:00
+tk-003,"O sistema caiu e parou de funcionar para todos os usuários, estamos com a produção parada!",chat,ti@bigcorp.com,Sistema fora do ar,2026-06-20T10:05:00
+tk-004,"Gostaria de contratar mais um módulo de relatórios avançados para a minha conta.",email,joao@startup.com,Upgrade,2026-06-20T11:20:00
+tk-005,"Como faço para exportar o relatório de vendas em Excel?",chat,maria@loja.com,Relatório,2026-06-20T11:45:00
+tk-006,"Quero adicionar três pessoas novas da minha equipe na conta, qual o procedimento?",formulario,rh@cliente.com,Usuários,2026-06-20T13:30:00
+tk-007,"O botão de exportar relatório some quando uso o navegador no celular, parece um bug.",email,pedro@cliente.com,Bug exportação,2026-06-20T14:10:00
+tk-008,"Não estou conseguindo emitir a segunda via do boleto, a página fica carregando.",chat,lucia@empresa.com,Boleto,2026-06-20T15:00:00
+tk-009,"Recebi um erro 500 ao salvar as configurações da minha conta, já tentei várias vezes.",formulario,dev@cliente.com,Erro 500,2026-06-20T15:40:00
+tk-010,"Vocês têm integração com algum ERP? Estou avaliando se vale a pena assinar o plano maior.",email,compras@empresa.com,Dúvida comercial,2026-06-20T16:15:00

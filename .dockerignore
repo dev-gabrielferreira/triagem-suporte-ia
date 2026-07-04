@@ -1,0 +1,36 @@
+# Ambiente e segredos
+.venv/
+venv/
+.env
+*.key
+
+# Caches Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Testes (não vão para a imagem de runtime)
+tests/
+
+# Modelos / cache de embeddings (baixados no container, não copiados)
+.cache/
+models/
+*.safetensors
+*.bin
+
+# Saídas e logs
+resultado.csv
+resultado.json
+*.log
+st_out.log
+st_err.log
+
+# Git / editor / docs de dev
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store

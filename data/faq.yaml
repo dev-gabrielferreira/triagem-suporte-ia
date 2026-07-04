@@ -1,0 +1,92 @@
+# Banco de respostas (FAQ) — pares pergunta → resposta curados, fora do código.
+# Cada resposta automática cita a faq_id de origem (atendimento rastreável).
+# Dados sintéticos.
+
+- id: faq-001
+  pergunta: "Como redefinir minha senha?"
+  resposta: >
+    Acesse a tela de login e clique em "Esqueci minha senha". Informe o
+    e-mail cadastrado e você receberá um link para criar uma nova senha. O
+    link expira em 30 minutos.
+  area: "Suporte N1"
+  tags: [acesso, login, senha]
+
+- id: faq-002
+  pergunta: "Não estou conseguindo fazer login, o que faço?"
+  resposta: >
+    Verifique se o Caps Lock está desativado e se o e-mail está correto. Se
+    persistir, redefina a senha pela opção "Esqueci minha senha". Caso veja a
+    mensagem "conta bloqueada", aguarde 15 minutos antes de tentar novamente.
+  area: "Suporte N1"
+  tags: [acesso, login, bloqueio]
+
+- id: faq-003
+  pergunta: "Como faço para emitir a segunda via da fatura?"
+  resposta: >
+    No menu Financeiro > Faturas, localize a competência desejada e clique em
+    "Baixar 2ª via". O PDF inclui o boleto e o código de barras atualizados.
+  area: "Financeiro"
+  tags: [fatura, financeiro, boleto]
+
+- id: faq-004
+  pergunta: "Onde altero os dados de cobrança e a forma de pagamento?"
+  resposta: >
+    Acesse Configurações > Cobrança. Lá você pode trocar o cartão, mudar para
+    boleto e atualizar o CNPJ/endereço de faturamento. Mudanças valem para o
+    próximo ciclo.
+  area: "Financeiro"
+  tags: [cobranca, pagamento, cartao]
+
+- id: faq-005
+  pergunta: "Como exporto um relatório em CSV ou Excel?"
+  resposta: >
+    Abra o relatório desejado, clique em "Exportar" no canto superior direito
+    e escolha CSV ou XLSX. O arquivo é gerado em segundo plano e enviado para
+    o seu e-mail quando estiver pronto.
+  area: "Suporte N1"
+  tags: [relatorio, exportar, csv]
+
+- id: faq-006
+  pergunta: "Como adiciono um novo usuário à minha conta?"
+  resposta: >
+    Em Configurações > Equipe, clique em "Convidar usuário", informe o e-mail
+    e selecione o perfil de acesso. O convidado recebe um e-mail para definir
+    a senha e ativar o acesso.
+  area: "Suporte N1"
+  tags: [usuarios, equipe, permissoes]
+
+- id: faq-007
+  pergunta: "Quais são os planos disponíveis e como faço upgrade?"
+  resposta: >
+    Em Configurações > Plano você vê os planos disponíveis e os limites de
+    cada um. Para fazer upgrade, clique em "Mudar plano"; a diferença é
+    cobrada proporcionalmente no ciclo atual.
+  area: "Comercial"
+  tags: [planos, upgrade, contratacao]
+
+- id: faq-008
+  pergunta: "Como contrato um módulo adicional?"
+  resposta: >
+    Módulos adicionais ficam em Configurações > Plano > Módulos. Selecione o
+    módulo e confirme a contratação; ele é ativado imediatamente e entra na
+    próxima fatura.
+  area: "Comercial"
+  tags: [modulo, contratacao, upgrade]
+
+- id: faq-009
+  pergunta: "Como configuro a autenticação em dois fatores (2FA)?"
+  resposta: >
+    Em Configurações > Segurança, ative a "Verificação em duas etapas" e
+    escaneie o QR Code com um app autenticador (Google Authenticator, Authy).
+    Guarde os códigos de recuperação em local seguro.
+  area: "Suporte N1"
+  tags: [seguranca, 2fa, autenticacao]
+
+- id: faq-010
+  pergunta: "Como cancelo minha assinatura?"
+  resposta: >
+    Em Configurações > Plano, clique em "Cancelar assinatura". O acesso
+    continua até o fim do período já pago e não há cobrança no ciclo seguinte.
+    Seus dados ficam disponíveis para exportação por 30 dias.
+  area: "Financeiro"
+  tags: [cancelamento, assinatura, plano]

@@ -1,0 +1,101 @@
+# Implantação em servidor próprio (VPS Hostinger KVM 2).
+# Sobe API + interface atrás do Caddy (HTTPS automático). API e app ficam em
+# rede privada; só o Caddy publica portas. Chamadas entre serviços usam token.
+#
+#   cd deploy && docker compose up -d --build
+#
+# Contexto de build é a raiz do repositório (..). O .env fica na raiz.
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        INSTALL_EMBEDDINGS: ${INSTALL_EMBEDDINGS:-false}
+    image: triagem-suporte:latest
+    env_file: ../.env
+    command: ["uvicorn", "suporte.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    expose:
+      - "8000"
+    networks:
+      - interna
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/healthz').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  app:
+    # Reusa a imagem construída pelo serviço "api"; muda só o comando.
+    image: triagem-suporte:latest
+    depends_on:
+      - api
+    env_file: ../.env
+    command: ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+    expose:
+      - "8501"
+    networks:
+      - interna
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8501/_stcore/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      - api
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?defina APP_DOMAIN no .env}
+      API_DOMAIN: ${API_DOMAIN:?defina API_DOMAIN no .env}
+      ACME_EMAIL: ${ACME_EMAIL:?defina ACME_EMAIL no .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - interna
+    restart: unless-stopped
+
+  # Atualizações automáticas (RNF08). Reinicia containers quando a imagem muda.
+  # Útil com registro de imagens; para build local, rode `compose up -d --build`
+  # no deploy. Deixe comentado se não usar registro.
+  # watchtower:
+  #   image: containrrr/watchtower
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock
+  #   command: --cleanup --interval 86400
+  #   restart: unless-stopped
+
+  # LLM local opcional (Ollama, endpoint compatível com OpenAI). No KVM 2
+  # (sem GPU) só roda modelos pequenos — use como alternativa ao provedor de
+  # API. Aponte LLM_BASE_URL=http://ollama:11434/v1 no .env. Após subir:
+  #   docker compose exec ollama ollama pull llama3.2:3b
+  # ollama:
+  #   image: ollama/ollama
+  #   volumes:
+  #     - ollama_models:/root/.ollama
+  #   networks:
+  #     - interna
+  #   restart: unless-stopped
+
+networks:
+  # Rede privada do Compose. Em implantação conjunta com os outros projetos,
+  # marque como `external: true` para compartilhar a mesma rede entre stacks.
+  interna:
+    driver: bridge
+
+volumes:
+  caddy_data: # certificados/ACME — incluir no backup
+  caddy_config:
+  # ollama_models:  # descomente junto com o serviço ollama

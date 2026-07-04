@@ -1,0 +1,35 @@
+# Segredos (CA12 — nada de segredo no repositório)
+.env
+.env.*
+!.env.example
+*.key
+*.sqlite
+
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Modelos de embeddings baixados / cache HF
+.cache/
+models/
+*.safetensors
+*.bin
+
+# Saídas de execução
+resultado.csv
+resultado.json
+*.log
+
+# SO / editor / ferramentas
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
